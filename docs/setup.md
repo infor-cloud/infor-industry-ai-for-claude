@@ -39,6 +39,9 @@ Before connecting Claude, make sure the following are in place.
 - For each person who will use the connector, an M3 user account with authority for the M3 programs whose tools they will call (see [M3 roles and permissions](#m3-roles-and-permissions)).
 - On Claude Team and Enterprise plans, a Claude Owner or Primary Owner to add the connector for the organization. On Enterprise, a custom role with **Manage access to Libraries** can also add it. On Free, Pro and Max plans, each user adds it.
 
+> [!IMPORTANT]
+> **Connecting to more than one environment?** Production is connected by default. To also connect Claude to another environment, such as test (TST) or training (TRN), create a separate customer connector for each additional environment. Each environment needs its own ION API authorized application (Part 2) and its own connector in Claude (Part 3), because the connector URL and client ID are specific to each tenant. Give each connector a name that identifies the environment, for example **Infor Industry AI (TST)**.
+
 No network allow-listing is needed. Claude reaches the tenant through ION API Gateway over the public internet.
 
 ## Setup
@@ -101,14 +104,28 @@ The snippet has this form, with your tenant's values:
 }
 ```
 
-### Part 3: Add the connector in Claude (Claude Owner or Primary Owner)
+> [!NOTE]
+> Repeat Part 2 for each additional environment you connect, such as TST or TRN. Each environment has its own ION API, so it needs its own authorized application, client ID and connector URL. Pass the values from each environment to the person who adds that environment's connector in Claude.
 
-On Claude Team and Enterprise plans, a Claude Owner or Primary Owner adds the connector once for the organization. On Enterprise, a custom role with **Manage access to Libraries** can also add it.
+### Part 3: Add the connector from the Claude Directory (Claude Owner or Primary Owner)
+
+Use the official connector for your first environment, normally production. On Claude Team and Enterprise plans, a Claude Owner or Primary Owner adds it once for the organization.
+
+1. In Claude, go to **Organization settings** > **Connectors**. **[confirm: exact menu path for the Directory]**
+2. Open the Claude Directory and search for **Infor**.
+3. Click **Add**. **[confirm: any tenant URL or client ID prompt, and whether Part 2 values are entered here]**
+4. Users then connect it as described in [Part 5](#part-5-connect-claude-each-user).
+
+On Free, Pro and Max plans, each user adds the connector from the Claude Directory in **Customize** > **Connectors**.
+
+### Part 4: Add a custom connector for additional environments (Claude Owner or Primary Owner)
+
+Use a custom connector for each environment you connect in addition to the one from the Claude Directory, for example TST or TRN. Repeat these steps, and Part 2, for every additional environment. On Claude Team and Enterprise plans, a Claude Owner or Primary Owner adds each connector once for the organization. On Enterprise, a custom role with **Manage access to Libraries** can also add it.
 
 1. In Claude, go to **Organization settings** > **Connectors**.
 2. Click **Add**, point to **Custom** and select **Web**.
-3. Enter the name **Infor Industry AI**.
-4. Enter the `url` value from the snippet as the MCP server URL.
+3. Enter a name that identifies the environment, for example **Infor Industry AI (TST)**. The names must differ from each other and from the Directory connector.
+4. Enter the `url` value from that environment's snippet as the MCP server URL.
 5. Choose **Use your own OAuth client** and enter the `clientId` value from the snippet. Leave the client secret empty.
 6. Click **Add**.
 
@@ -117,7 +134,7 @@ On Claude Team and Enterprise plans, a Claude Owner or Primary Owner adds the co
 
 On Free, Pro and Max plans, each user adds the connector: go to **Customize** > **Connectors**, click **+**, choose **Add custom connector** and enter the same name, URL and client ID.
 
-### Part 4: Connect Claude (each user)
+### Part 5: Connect Claude (each user)
 
 1. In Claude, go to **Customize** > **Connectors**.
 2. Find **Infor Industry AI** and click **Connect**.
